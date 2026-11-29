@@ -70,34 +70,36 @@ for path in sorted(glob.glob(os.path.join(BLOG, '20??-??-??-*.txt'))):
         return f'<figure><img src="img/{html.escape(f)}" alt="{html.escape(f)}" loading="lazy"></figure>'
 
     # 사장님 11/29: "정책속보 원고만 따로, 그냥 복사 붙여넣기 하면 고칠 거 하나 없이"
-    #   → 속보 글은 '정책 속보' 칸에 따로, 본문 상자 안에 진짜 사진·사진 설명·구분선(선)까지 들어간 그대로. [ ] 자리 표시·안내 줄 없음.
+    # 사장님 11/29 21:50: "앞으로는 영원히 블로그 원고 이렇게만 만들어. HTML은 구글만, 네이버는 디자인 색깔 텍스트만"
+    #   → 모든 네이버 원고(정규 글·속보): 본문 상자 = 색 글자만(소제목 색·쉽게 말하면 연노랑·구분선 선·사진 설명 회색 줄).
+    #     사진은 본문 상자에 넣지 않고 상자 아래 '사진 순서' 칸에 번호대로. [ ] 자리 표시·■ 안내 줄 없음.
+    paste, gallery = [], []
+    _c = COLOR.get(theme, '#de5353')
+    P = 'color:#333333;font-size:16px;line-height:1.9;margin:0 0 12px;text-align:left'
+    def pimg(f, cap=''):
+        img(f); gallery.append([f, cap])
+    for block in re.split(r'\n\s*\n', body):
+        lines = [x.strip() for x in block.strip().splitlines() if x.strip()]
+        if not lines: continue
+        if lines[0] == '[링크표]':
+            paste.append(linktable(lines[1:], _c)); continue
+        for l in lines:
+            if l == '[대표 이미지]' and card: pimg(card[0])
+            elif m := re.match(r'\[표 이미지 \d+: (.+?)\]', l): pimg(m.group(1))
+            elif l.startswith('[사진 설명]'):
+                cap = l[len('[사진 설명]'):].strip()
+                if gallery: gallery[-1][1] = cap
+                paste.append(f'<p style="color:#888888;font-size:14px;line-height:1.7;margin:0 0 12px;text-align:center">{esc(cap)}</p>')
+            elif l == '[구분선]': paste.append('<hr>')
+            elif l.startswith('[') and l.endswith(']'): continue
+            elif l.startswith('👉 쉽게 말하면'):
+                rest = l[len('👉 쉽게 말하면'):].lstrip(':： ')
+                paste.append(f'<table style="width:100%;border-collapse:collapse;border:0;margin:4px 0 14px"><tr><td style="width:6px;padding:0;background-color:{_c};border:0"></td><td style="padding:6px 12px;border:0;color:#333333;font-size:16px;line-height:1.75;text-align:left;background-color:#FFF6BF"><b style="color:{_c}">👉 쉽게 말하면:</b> {esc(rest)}</td></tr></table>')
+            elif re.match(r'^[^\w\s\[·▶①②③④⑤"\'(]', l) and len(l) < 40:
+                paste.append(f'<p style="{P}"><b style="font-size:19px;color:{_c}">{esc(l)}</b></p>')
+            else: paste.append(f'<p style="{P}">{esc(l)}</p>')
+        paste.append('<p><br></p>')
     is_news = '-속보-' in name
-    news = []
-    if is_news:
-        _c = COLOR.get(theme, '#de5353')
-        P = 'color:#333333;font-size:16px;line-height:1.9;margin:0 0 12px;text-align:left'
-        def pimg(f):
-            img(f)
-            return f'<p style="text-align:center;margin:8px 0 4px"><img src="img/{html.escape(f)}" alt="" style="width:100%;max-width:680px;display:block;margin:0 auto"></p>'
-        for block in re.split(r'\n\s*\n', body):
-            lines = [x.strip() for x in block.strip().splitlines() if x.strip()]
-            if not lines: continue
-            if lines[0] == '[링크표]':
-                news.append(linktable(lines[1:], _c)); continue
-            for l in lines:
-                if l == '[대표 이미지]' and card: news.append(pimg(card[0]))
-                elif m := re.match(r'\[표 이미지 \d+: (.+?)\]', l): news.append(pimg(m.group(1)))
-                elif l.startswith('[사진 설명]'):
-                    news.append(f'<p style="color:#888888;font-size:14px;line-height:1.7;margin:0 0 12px;text-align:center">{esc(l[len("[사진 설명]"):].strip())}</p>')
-                elif l == '[구분선]': news.append('<hr>')
-                elif l.startswith('[') and l.endswith(']'): continue
-                elif l.startswith('👉 쉽게 말하면'):
-                    rest = l[len('👉 쉽게 말하면'):].lstrip(':： ')
-                    news.append(f'<table style="width:100%;border-collapse:collapse;border:0;margin:4px 0 14px"><tr><td style="width:6px;padding:0;background-color:{_c};border:0"></td><td style="padding:6px 12px;border:0;color:#333333;font-size:16px;line-height:1.75;text-align:left;background-color:#FFF6BF"><b style="color:{_c}">👉 쉽게 말하면:</b> {esc(rest)}</td></tr></table>')
-                elif re.match(r'^[^\w\s\[·▶①②③④⑤"\'(]', l) and len(l) < 40:
-                    news.append(f'<p style="{P}"><b style="font-size:19px;color:{_c}">{esc(l)}</b></p>')
-                else: news.append(f'<p style="{P}">{esc(l)}</p>')
-            news.append('<p><br></p>')
 
     parts, plain = [], []
     for block in re.split(r'\n\s*\n', body):
@@ -137,7 +139,7 @@ for path in sorted(glob.glob(os.path.join(BLOG, '20??-??-??-*.txt'))):
     if any(q['key'] == key for q in posts): key += '-' + str(sum(q['key'].startswith(key) for q in posts) + 1)
     posts.append(dict(key=key, label=f'{d.month}/{d.day}({DAYS[d.weekday()]})' + (' 마감' if notes and '마감' in notes[0] else ''), title=title,
                       notes=notes, body='\n'.join(parts), plain='\n'.join(plain).strip(),
-                      tags=tags, color=COLOR.get(theme, '#0f8a6c'), news='\n'.join(news) if is_news else None))
+                      tags=tags, color=COLOR.get(theme, '#0f8a6c'), news=is_news, paste='\n'.join(paste), gallery=gallery))
 
 def _tab(p):
     t = p['title'].replace('[정책 속보]', '').strip() if p['news'] else p['title']
@@ -145,35 +147,33 @@ def _tab(p):
 reg = [p for p in posts if not p['news']]
 nws = [p for p in posts if p['news']][::-1]  # 속보는 최신 글이 맨 앞
 tabs = (f'<div class="grp">📝 이번 주 정규 글</div><nav class="tabs">{"".join(_tab(p) for p in reg)}</nav>' if reg else '') + \
-       (f'<div class="grp" style="color:#de5353">🚨 정책 속보 (따로 모음 · 드래그해서 복사)</div><nav class="tabs">{"".join(_tab(p) for p in nws)}</nav>' if nws else '')
+       (f'<div class="grp" style="color:#de5353">🚨 정책 속보 (따로 모음)</div><nav class="tabs">{"".join(_tab(p) for p in nws)}</nav>' if nws else '')
 BOX = 'border:2px dashed #de5353;border-radius:10px;padding:16px 18px;background:#fff'
 MARK = 'color:#de5353;font-size:13px;font-weight:700;margin:16px 0 6px'
 sections, nsec = '', ''
-for p in nws:
-    nsec += f'''<section id="{p['key']}" class="newsec" style="--c:{p['color']}">
-<div class="howto">🚨 <b>정책 속보 원고</b> — 고칠 것 없이 그대로 붙이면 돼요.<br>
-① 제목 상자 글자를 드래그 → Ctrl+C → 네이버 제목 칸에 Ctrl+V<br>
-② 본문 상자 <b>맨 처음부터 맨 끝까지</b> 드래그(사진까지 같이) → Ctrl+C → 네이버 본문에 Ctrl+V (Shift 없이)<br>
-③ 태그 상자 드래그 → 복사 → 태그 칸에 붙여넣기 · 카테고리는 '정책 속보'</div>
-<p style="{MARK}">── 제목 (여기부터 복사) ──</p>
-<div style="{BOX};font-size:20px;font-weight:bold;line-height:1.5">{html.escape(p['title'])}</div>
-<p style="{MARK};margin-top:26px">── 본문 여기부터 복사 ──</p>
-<div class="paste" style="{BOX}"><div style="color:#333333">{p['news']}</div></div>
-<p style="{MARK}">── 본문 여기까지 복사 ──</p>
-<p style="{MARK};margin-top:26px">── 태그 (여기부터 복사) ──</p>
-<div style="{BOX};font-size:15px;line-height:1.8">{html.escape(p['tags'])}</div>
-</section>'''
-for p in reg:
+def sec(p):
+    c = p['color']; box = f'border:2px dashed {c};border-radius:10px;padding:16px 18px;background:#fff'
+    mark = f'color:{c};font-size:13px;font-weight:700;margin:16px 0 6px'
     notes = ''.join(f'<li>{esc(n)}</li>' for n in p['notes'])
-    sections += f'''<section id="{p['key']}" style="--c:{p['color']}">
-<details class="notes"><summary>📋 올리기 전 확인할 것</summary><ul>{notes}</ul></details>
-<div class="label">제목 <button data-copy="{html.escape(p['title'])}">제목 복사</button></div>
-<h1>{html.escape(p['title'])}</h1>
-<div class="label">본문 <span><button class="rich">본문 색 포함 복사</button> <button data-copy="{html.escape(p['plain'])}">본문 글자 전체 복사</button></span></div>
-<article>{p['body']}</article>
-<div class="label">태그 <button data-copy="{html.escape(p['tags'])}">태그 복사</button></div>
-<p class="tags">{html.escape(p['tags'])}</p>
+    gal = ''.join(f'<div class="gi"><b>{i+1:02d}</b><img src="img/{html.escape(f)}" alt=""><span>{html.escape(cap or ("대표 사진" if i == 0 else ""))}</span></div>' for i, (f, cap) in enumerate(p['gallery']))
+    return f'''<section id="{p['key']}" style="--c:{c}">
+<div class="howto">{'🚨 <b>정책 속보 원고</b>' if p['news'] else '📝 <b>블로그 원고</b>'} — 색 글자만 들어 있어요. 그대로 붙이면 돼요.<br>
+① 제목 상자 글자를 드래그 → Ctrl+C → 네이버 제목 칸에 Ctrl+V<br>
+② 본문 상자 <b>맨 처음부터 맨 끝까지</b> 드래그 → Ctrl+C → 네이버 본문에 Ctrl+V (Shift 없이)<br>
+③ 사진은 아래 '사진 순서' 번호대로: 01은 맨 위, 02부터는 회색 사진 설명 줄 바로 위에 넣기<br>
+④ 태그 상자 드래그 → 복사 → 태그 칸에 붙여넣기</div>
+<details class="notes"><summary>📋 올리기 전 확인할 것 (카테고리·영상 등)</summary><ul>{notes}</ul></details>
+<p style="{mark}">── 제목 (여기부터 복사) ──</p>
+<div style="{box};font-size:20px;font-weight:bold;line-height:1.5">{html.escape(p['title'])}</div>
+<p style="{mark};margin-top:26px">── 본문 여기부터 복사 ──</p>
+<div class="paste" style="{box}"><div style="color:#333333">{p['paste']}</div></div>
+<p style="{mark}">── 본문 여기까지 복사 ──</p>
+<p style="{mark};margin-top:26px">── 태그 (여기부터 복사) ──</p>
+<div style="{box};font-size:15px;line-height:1.8">{html.escape(p['tags'])}</div>
+<h3 class="galh">📷 사진 순서 (복사 범위 밖 · 번호대로 넣기)</h3><div class="gal">{gal}</div>
 </section>'''
+for p in nws: nsec += sec(p)
+for p in reg: sections += sec(p)
 
 sections += nsec
 page = f'''<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">
@@ -188,6 +188,7 @@ header h2{{margin:0 0 8px;font-size:15px;color:#555}}
 .tab{{flex:1;min-width:110px;text-decoration:none;color:#333;border:2px solid #ddd;border-radius:14px;padding:8px 10px;font-weight:900;font-size:17px;text-align:center}}
 .tab small{{display:block;font-weight:400;font-size:12px;color:#888;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
 header .grp{{font-size:13px;font-weight:900;color:#555;margin:6px 0 4px}}.howto{{background:#fff0f0;border:1px solid #f5b5b5;border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.7}}.paste img{{border-radius:0;box-shadow:none}}.paste hr{{border:0;border-top:1px solid #bbb;margin:22px 20%}}
+.gal{{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}}.gi{{background:#fff;border-radius:8px;padding:6px;font-size:12px;color:#555}}.gi b{{color:var(--c)}}.gi img{{width:100%;display:block;margin:4px 0}}.galh{{font-size:15px;margin:28px 0 8px}}
 .tab.on{{background:var(--c);border-color:var(--c);color:#fff}}.tab.on small{{color:#ffffffcc}}
 main{{max-width:720px;margin:0 auto;padding:14px 12px 60px}}
 section{{display:none}}section.on{{display:block}}
