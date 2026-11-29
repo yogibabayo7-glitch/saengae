@@ -72,12 +72,14 @@ for path in sorted(glob.glob(os.path.join(BLOG, '20??-??-??-*.txt'))):
     # 사장님 11/29: "정책속보 원고만 따로, 그냥 복사 붙여넣기 하면 고칠 거 하나 없이"
     # 사장님 11/29 21:50: "앞으로는 영원히 블로그 원고 이렇게만 만들어. HTML은 구글만, 네이버는 디자인 색깔 텍스트만"
     #   → 모든 네이버 원고(정규 글·속보): 본문 상자 = 색 글자만(소제목 색·쉽게 말하면 연노랑·구분선 선·사진 설명 회색 줄).
-    #     사진은 본문 상자에 넣지 않고 상자 아래 '사진 순서' 칸에 번호대로. [ ] 자리 표시·■ 안내 줄 없음.
+    #     (11/29 22시 사장님 '사진 빼지 말고 처음으로' → 사진도 본문 상자 안에 그대로 넣음)
     paste, gallery = [], []
     _c = COLOR.get(theme, '#de5353')
     P = 'color:#333333;font-size:16px;line-height:1.9;margin:0 0 12px;text-align:left'
     def pimg(f, cap=''):
+        # 사장님 11/29 22시: "사진 빼지 말고 아까 처음으로 돌려놔" → 사진은 본문 상자 안에 그대로
         img(f); gallery.append([f, cap])
+        paste.append(f'<p style="text-align:center;margin:8px 0 4px"><img src="img/{html.escape(f)}" alt="" style="width:100%;max-width:680px;display:block;margin:0 auto"></p>')
     for block in re.split(r'\n\s*\n', body):
         lines = [x.strip() for x in block.strip().splitlines() if x.strip()]
         if not lines: continue
@@ -157,11 +159,10 @@ def sec(p):
     notes = ''.join(f'<li>{esc(n)}</li>' for n in p['notes'])
     gal = ''.join(f'<div class="gi"><b>{i+1:02d}</b><img src="img/{html.escape(f)}" alt=""><span>{html.escape(cap or ("대표 사진" if i == 0 else ""))}</span></div>' for i, (f, cap) in enumerate(p['gallery']))
     return f'''<section id="{p['key']}" style="--c:{c}">
-<div class="howto">{'🚨 <b>정책 속보 원고</b>' if p['news'] else '📝 <b>블로그 원고</b>'} — 색 글자만 들어 있어요. 그대로 붙이면 돼요.<br>
+<div class="howto">{'🚨 <b>정책 속보 원고</b>' if p['news'] else '📝 <b>블로그 원고</b>'} — 고칠 것 없이 그대로 붙이면 돼요.<br>
 ① 제목 상자 글자를 드래그 → Ctrl+C → 네이버 제목 칸에 Ctrl+V<br>
-② 본문 상자 <b>맨 처음부터 맨 끝까지</b> 드래그 → Ctrl+C → 네이버 본문에 Ctrl+V (Shift 없이)<br>
-③ 사진은 아래 '사진 순서' 번호대로: 01은 맨 위, 02부터는 회색 사진 설명 줄 바로 위에 넣기<br>
-④ 태그 상자 드래그 → 복사 → 태그 칸에 붙여넣기</div>
+② 본문 상자 <b>맨 처음부터 맨 끝까지</b> 드래그(사진까지 같이) → Ctrl+C → 네이버 본문에 Ctrl+V (Shift 없이)<br>
+③ 태그 상자 드래그 → 복사 → 태그 칸에 붙여넣기</div>
 <details class="notes"><summary>📋 올리기 전 확인할 것 (카테고리·영상 등)</summary><ul>{notes}</ul></details>
 <p style="{mark}">── 제목 (여기부터 복사) ──</p>
 <div style="{box};font-size:20px;font-weight:bold;line-height:1.5">{html.escape(p['title'])}</div>
@@ -170,7 +171,6 @@ def sec(p):
 <p style="{mark}">── 본문 여기까지 복사 ──</p>
 <p style="{mark};margin-top:26px">── 태그 (여기부터 복사) ──</p>
 <div style="{box};font-size:15px;line-height:1.8">{html.escape(p['tags'])}</div>
-<h3 class="galh">📷 사진 순서 (복사 범위 밖 · 번호대로 넣기)</h3><div class="gal">{gal}</div>
 </section>'''
 for p in nws: nsec += sec(p)
 for p in reg: sections += sec(p)
