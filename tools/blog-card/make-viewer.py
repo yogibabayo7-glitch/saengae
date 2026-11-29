@@ -160,17 +160,17 @@ def sec(p):
     gal = ''.join(f'<div class="gi"><b>{i+1:02d}</b><img src="img/{html.escape(f)}" alt=""><span>{html.escape(cap or ("대표 사진" if i == 0 else ""))}</span></div>' for i, (f, cap) in enumerate(p['gallery']))
     return f'''<section id="{p['key']}" style="--c:{c}">
 <div class="howto">{'🚨 <b>정책 속보 원고</b>' if p['news'] else '📝 <b>블로그 원고</b>'} — 고칠 것 없이 그대로 붙이면 돼요.<br>
-① 제목 상자 글자를 드래그 → Ctrl+C → 네이버 제목 칸에 Ctrl+V<br>
-② 본문 상자 <b>맨 처음부터 맨 끝까지</b> 드래그(사진까지 같이) → Ctrl+C → 네이버 본문에 Ctrl+V (Shift 없이)<br>
-③ 태그 상자 드래그 → 복사 → 태그 칸에 붙여넣기</div>
+① '📋 제목 복사' 버튼 → 네이버 제목 칸에 Ctrl+V<br>
+② '📋 본문 색 그대로 복사' 버튼(사진·색까지 같이) → 네이버 본문에 Ctrl+V (Shift 없이)<br>
+③ '📋 태그 복사' 버튼 → 태그 칸에 Ctrl+V<br><small>버튼이 안 되면: 상자가 파랗게 선택된 채로 남아요 → 그때 Ctrl+C만 누르세요 (마우스로 드래그해도 돼요)</small></div>
 <details class="notes"><summary>📋 올리기 전 확인할 것 (카테고리·영상 등)</summary><ul>{notes}</ul></details>
-<p style="{mark}">── 제목 (여기부터 복사) ──</p>
-<div style="{box};font-size:20px;font-weight:bold;line-height:1.5">{html.escape(p['title'])}</div>
-<p style="{mark};margin-top:26px">── 본문 여기부터 복사 ──</p>
+<div class="cprow"><span style="{mark}">── 제목 ──</span><button class="cp" data-t="tbox">📋 제목 복사</button></div>
+<div class="tbox" style="{box};font-size:20px;font-weight:bold;line-height:1.5">{html.escape(p['title'])}</div>
+<div class="cprow" style="margin-top:22px"><span style="{mark}">── 본문 (사진·색 그대로) ──</span><button class="cp" data-t="paste">📋 본문 색 그대로 복사</button></div>
 <div class="paste" style="{box}"><div style="color:#333333">{p['paste']}</div></div>
-<p style="{mark}">── 본문 여기까지 복사 ──</p>
-<p style="{mark};margin-top:26px">── 태그 (여기부터 복사) ──</p>
-<div style="{box};font-size:15px;line-height:1.8">{html.escape(p['tags'])}</div>
+<p style="{mark}">── 본문 여기까지 ──</p>
+<div class="cprow" style="margin-top:22px"><span style="{mark}">── 태그 ──</span><button class="cp" data-t="gbox">📋 태그 복사</button></div>
+<div class="gbox" style="{box};font-size:15px;line-height:1.8">{html.escape(p['tags'])}</div>
 </section>'''
 for p in nws: nsec += sec(p)
 for p in reg: sections += sec(p)
@@ -268,6 +268,15 @@ if(el&&pick(el)){{say('✅ 복사됨 → 네이버에 Ctrl+V');return}}
 if(el){{pick(el);say('👉 선택됐어요. 지금 Ctrl+C');return}}
 navigator.clipboard.writeText(b.dataset.copy).then(()=>say('✅ 복사됨'),()=>say('복사가 막혀 있어요. 글자를 드래그해서 Ctrl+C'));}},true);
 </script>
-<style>.pastebox{{background:#fff;border:2px dashed var(--c);border-radius:10px;padding:18px 20px;margin:6px 0 24px;max-height:520px;overflow:auto;outline:none}}.pastebox p{{margin:0 0 10px}}</style></body></html>'''
+<style>.pastebox{{background:#fff;border:2px dashed var(--c);border-radius:10px;padding:18px 20px;margin:6px 0 24px;max-height:520px;overflow:auto;outline:none}}.pastebox p{{margin:0 0 10px}}</style><script>
+/* 사장님 11/29 22시 "제목이나 본문 색깔 그대로 복사 버튼이 없잖아" → 상자마다 복사 버튼.
+   상자를 선택해 브라우저 기본 복사(서식·사진 같이). 막히면 선택된 채로 두고 Ctrl+C 안내. */
+document.addEventListener('click',e=>{{const b=e.target.closest('button.cp');if(!b)return;e.preventDefault();e.stopImmediatePropagation();
+const el=b.closest('section').querySelector('.'+b.dataset.t);const s=getSelection();s.removeAllRanges();const r=document.createRange();r.selectNodeContents(el);s.addRange(r);
+let ok=false;try{{ok=document.execCommand('copy')}}catch(_){{}}
+const t=document.getElementById('t');t.textContent=ok?'✅ 복사됨 → 네이버에 Ctrl+V (Shift 없이)':'👉 선택됐어요. 지금 Ctrl+C 누르세요';t.classList.add('on');setTimeout(()=>t.classList.remove('on'),3000);
+b.textContent=ok?'✅ 복사됨':'👉 Ctrl+C';setTimeout(()=>{{b.textContent=b.dataset.t==='tbox'?'📋 제목 복사':b.dataset.t==='paste'?'📋 본문 색 그대로 복사':'📋 태그 복사'}},2500);}},true);
+</script>
+<style>.cprow{{display:flex;justify-content:space-between;align-items:center;margin:16px 0 6px}}.cprow span{{margin:0!important}}button.cp{{background:var(--c);color:#fff;border:0;border-radius:10px;padding:9px 16px;font-size:15px;font-weight:900;cursor:pointer}}</style></body></html>'''
 open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(page)
 print('ok', len(posts), 'posts →', OUT)
