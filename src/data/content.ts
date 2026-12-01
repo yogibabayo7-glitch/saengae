@@ -49,13 +49,16 @@ export type DetailBlock =
 
 export type Detail = { id: string; title: string; meta?: string; blocks: DetailBlock[]; source: string; stage: StageKey };
 
-export type Notice = { tag: '종료' | '올해 마지막' | '2027 예정' | '진행 중'; title: string; text: string; go?: Action[]; alert?: string }; // alert: growth.ts ALERT_CODES 키 (마감 알림 신청) // go: 누르면 바로 가는 곳
+export type Notice = { tag: '새 소식' | '종료' | '올해 마지막' | '2027 예정' | '진행 중'; title: string; text: string; go?: Action[]; alert?: string }; // alert: growth.ts ALERT_CODES 키 (마감 알림 신청) // go: 누르면 바로 가는 곳
 
 const L = (label: string, url: string, primary = true): Action => ({ kind: 'link', label, url, primary });
 const D = (id: string, label = '자세히'): Action => ({ kind: 'detail', id, label });
 
 // ───────── 지금 꼭 확인할 변경 사항 ─────────
 export const NOTICES: Notice[] = [
+  { tag: '새 소식', title: '정부24 혜택알리미, 동의하면 혜택 19개 자동 신청 (12월 1일~)', text: '정부24 혜택알리미에서 자동 신청에 미리 동의하면 임신·출산·육아·다자녀·전입·입영 5개 분야 지방정부 혜택 19개를 따로 신청하지 않아도 자격 확인부터 신청·결과 확인까지 알아서 해 줘요. 예: 인천 임산부 교통비, 세종 출산축하금, 대전 다자녀 수도요금 감면, 강릉 전입축하금, 포천 입영지원금. 시범 운영이라 대상 혜택은 점점 늘어나요. (문의 행정안전부 044-205-2808)', go: [L('정부24 혜택알리미', 'https://www.gov.kr')] },
+  { tag: '새 소식', title: '초등돌봄 신청, 정부24 「온동네 돌봄」에서 한 번에 (12월 1일~)', text: '학교돌봄·지역아동센터·다함께돌봄센터·청소년방과후아카데미 정보를 한곳에서 보고, 온라인으로 신청·서류 제출까지 할 수 있어요. 지도에서 집 근처 돌봄 시설을 찾아 바로 신청 화면으로 갈 수 있어요. 3개월 시범 운영 중이에요.', go: [L('정부24', 'https://www.gov.kr'), L('정책브리핑', 'https://www.korea.kr/multi/visualNewsView.do?newsId=148976886', false)] },
+  { tag: '새 소식', title: '정부 「모두의 안심 365」 발표 (12월 1일 국무회의)', text: '상시 순찰하는 안심순찰대 신설, 자율방범대 귀가동행 서비스 전국 확대, 여성 소상공인·1인 가구 범죄예방 물품 지원, 스토킹·교제폭력 피해자 맞춤형 안전장비·민간경호·법률 지원을 추진해요. 2027년부터 경찰·소방·정신건강전문요원 공공이송단도 도입해요. 지원별 시작일·신청 방법은 아직 발표 전이에요. 위급할 땐 112, 여성긴급전화 1366.', go: [L('정책브리핑', 'https://www.korea.kr')] },
   { tag: '종료', title: '경기도 산후조리비(50만 원)', text: '2026년 9월 30일 신청분까지만 지원하고 10월 1일부터 끝났어요. 일부 시·군은 자체 지원을 이어갑니다.', go: [D('d-postpartum', '지역별 산후조리비 보기')] },
   { tag: '올해 마지막', title: '혼인 세액공제', text: '2024~2026년에 혼인신고한 부부까지만 적용돼요.', go: [D('d-marriage-money', '혼인 세액공제 자세히')] },
   { tag: '2027 예정', title: '혼인지원금 100만 원 · 아이맞이지원금 최대 2,000만 원', text: '혼인지원금(2027.1.1 이후 혼인신고)과 아이맞이지원금(2027.7.1 이후 출생)은 정부 예산안 단계라 국회 심의 결과에 따라 바뀔 수 있어요.', go: [D('d-marriage-money', '혼인지원금'), D('d-2027-baby', '아이맞이지원금')] },

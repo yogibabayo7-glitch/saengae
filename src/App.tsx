@@ -27,7 +27,7 @@ import type { ShopData, ShopGroup } from './shop';
 
 type View = 'home' | 'local' | StageKey;
 
-const TAG_CLASS = { 종료: 'end', '올해 마지막': 'end', '2027 예정': 'plan', '진행 중': 'new' } as const;
+const TAG_CLASS = { '새 소식': 'new', 종료: 'end', '올해 마지막': 'end', '2027 예정': 'plan', '진행 중': 'new' } as const;
 
 export default function App() {
   // 가족 공유 링크로 들어오면 그 메뉴부터 열어요
