@@ -8,7 +8,9 @@ import { initBackHandler, useBackLayer } from './back';
 import { attachBanner, openLink, track, BANNER_AD_ID } from './platform';
 import Local from './Local';
 import { loadShop, priceLabel } from './shop';
-import { cachedCheckedAt, loadCheckedAt } from './benefits';
+import { cachedCheckedAt, cachedNews, loadCheckedAt, loadNews } from './benefits';
+import type { NewsItem } from './benefits';
+import type { Notice } from './data/content';
 import { SHARE_STAGES, entryURL, shareBenefit, startTarget } from './share';
 import type { ShareWho, StartTarget } from './share';
 import { remember, setScrollGetter, takeResume } from './resume';
@@ -157,7 +159,27 @@ function useCheckedLabel() {
   return label;
 }
 
+// 정책 속보: 앱에 박힌 것 + 매일 바뀌는 app/news.json (앱 업데이트 없이 바로 보임) — 항상 맨 위
+function useNotices(): Notice[] {
+  const [news, setNews] = useState<NewsItem[]>(() => cachedNews());
+  useEffect(() => {
+    let alive = true;
+    loadNews().then((v) => { if (alive) setNews(v); });
+    return () => { alive = false; };
+  }, []);
+  const remote: Notice[] = news.map((x) => ({
+    tag: '정책 속보',
+    title: x.title,
+    text: x.text,
+    go: (x.links ?? []).map((l, i) => ({ kind: 'link' as const, label: l.label, url: l.url, primary: l.primary ?? i === 0 })),
+  }));
+  const titles = new Set(remote.map((n) => n.title));
+  const local = NOTICES.filter((n) => !titles.has(n.title));
+  return [...remote, ...local.filter((n) => n.tag === '정책 속보'), ...local.filter((n) => n.tag !== '정책 속보')];
+}
+
 function Home({ onGo, onDetail, onToast }: { onGo: (v: View) => void; onDetail: (id: string) => void; onToast: (t: string) => void }) {
+  const notices = useNotices();
   return (
     <>
       <header className="hero">
@@ -189,7 +211,7 @@ function Home({ onGo, onDetail, onToast }: { onGo: (v: View) => void; onDetail: 
       <aside className="notice">
         <h2>지금 꼭 확인할 변경 사항</h2>
         <ul>
-          {[...NOTICES.filter((n) => n.tag === '정책 속보'), ...NOTICES.filter((n) => n.tag !== '정책 속보')].map((n) => (
+          {notices.map((n) => (
             <li key={n.title}>
               <span className={`tag ${TAG_CLASS[n.tag]}`}>{n.tag}</span>
               <b>{n.title}</b> {n.text}

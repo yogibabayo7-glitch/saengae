@@ -181,6 +181,49 @@ export async function loadCheckedAt(): Promise<string | null> {
   return cachedCheckedAt();
 }
 
+// ───────── 정책 속보 (앱을 다시 안 올려도 바뀜) ─────────
+// docs/data/app/news.json 을 고치면 앱 첫 화면 '지금 꼭 확인할 변경 사항' 맨 위에 빨간 '정책 속보'로 바로 보여요.
+// { "updatedAt": "...", "items": [{ "title": "...", "text": "...", "date": "2026-12-01", "until": "2026-12-15", "links": [{ "label": "정부24", "url": "https://www.gov.kr" }] }] }
+// until(없으면 date + 14일)이 지나면 저절로 안 보여요. 위에 있는 것부터 보여 줘요(최신·중요한 것을 맨 위에).
+export type NewsLink = { label: string; url: string; primary?: boolean };
+export type NewsItem = { title: string; text: string; date?: string; until?: string; links?: NewsLink[] };
+const NEWS_KEY = 'saengae.news.v1';
+function cleanNews(raw: unknown): NewsItem[] {
+  const items = (raw as { items?: unknown })?.items;
+  if (!Array.isArray(items)) return [];
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const day = (s?: string) => {
+    const m = s?.match(/(\d{4})-(\d{1,2})-(\d{1,2})/);
+    return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null;
+  };
+  return items
+    .filter((x): x is NewsItem => !!x && typeof (x as NewsItem).title === 'string' && typeof (x as NewsItem).text === 'string')
+    .filter((x) => {
+      const until = day(x.until) ?? (day(x.date) ? new Date(+day(x.date)! + 14 * 86400000) : null);
+      return !until || until >= today;
+    })
+    .map((x) => ({
+      ...x,
+      links: (Array.isArray(x.links) ? x.links : []).filter(
+        (l) => l && typeof l.label === 'string' && typeof l.url === 'string' && /^https:\/\//.test(l.url),
+      ),
+    }))
+    .slice(0, 8);
+}
+export function cachedNews(): NewsItem[] {
+  return cleanNews(cacheGet<unknown>(NEWS_KEY));
+}
+export async function loadNews(): Promise<NewsItem[]> {
+  try {
+    const raw = await fetchJson<unknown>('app/news.json');
+    cacheSet(NEWS_KEY, raw);
+    return cleanNews(raw);
+  } catch {
+    return cachedNews();
+  }
+}
+
 export function updatedLabel(iso: string) {
   const d = new Date(iso);
   return isNaN(+d) ? '' : `${d.getFullYear()}.${d.getMonth() + 1}.${d.getDate()} 기준`;
