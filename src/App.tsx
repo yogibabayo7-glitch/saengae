@@ -27,7 +27,7 @@ import type { ShopData, ShopGroup } from './shop';
 
 type View = 'home' | 'local' | StageKey;
 
-const TAG_CLASS = { '새 소식': 'new', 종료: 'end', '올해 마지막': 'end', '2027 예정': 'plan', '진행 중': 'new' } as const;
+const TAG_CLASS = { '정책 속보': 'flash', 종료: 'end', '올해 마지막': 'end', '2027 예정': 'plan', '진행 중': 'new' } as const;
 
 export default function App() {
   // 가족 공유 링크로 들어오면 그 메뉴부터 열어요
@@ -189,7 +189,7 @@ function Home({ onGo, onDetail, onToast }: { onGo: (v: View) => void; onDetail: 
       <aside className="notice">
         <h2>지금 꼭 확인할 변경 사항</h2>
         <ul>
-          {NOTICES.map((n) => (
+          {[...NOTICES.filter((n) => n.tag === '정책 속보'), ...NOTICES.filter((n) => n.tag !== '정책 속보')].map((n) => (
             <li key={n.title}>
               <span className={`tag ${TAG_CLASS[n.tag]}`}>{n.tag}</span>
               <b>{n.title}</b> {n.text}

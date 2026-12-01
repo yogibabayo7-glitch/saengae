@@ -221,6 +221,12 @@ ol {
   background: var(--brand-weak);
   color: var(--brand);
 }
+.tag.flash {
+  background: #fff0ef;
+  color: #e5281f;
+  border: 1px solid #f5b5b0;
+  font-weight: 800;
+}
 
 /* 분야 화면 */
 .stage-head {
