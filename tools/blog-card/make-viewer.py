@@ -40,7 +40,8 @@ _today = (datetime.datetime.utcnow() + datetime.timedelta(hours=9)).date()
 _mon = _today - datetime.timedelta(days=_today.weekday())
 SHOW_FROM, SHOW_TO = _mon.isoformat(), (_mon + datetime.timedelta(days=6)).isoformat()
 # 11/29: 주말(토·일)에는 다음 주 글을 미리 써 두므로 '오늘 + 다음 주(월~일)'를 보여 줌
-if _today.weekday() >= 5:
+# 12/4: 사장님이 금요일에 다음 주 글을 주문하셔서 금요일부터 '오늘 + 다음 주'를 보여 줌
+if _today.weekday() >= 4:
     SHOW_FROM, SHOW_TO = _today.isoformat(), (_mon + datetime.timedelta(days=13)).isoformat()
 posts = []
 for path in sorted(glob.glob(os.path.join(BLOG, '20??-??-??-*.txt'))):
