@@ -43,6 +43,8 @@ SHOW_FROM, SHOW_TO = _mon.isoformat(), (_mon + datetime.timedelta(days=6)).isofo
 # 12/4: 사장님이 금요일에 다음 주 글을 주문하셔서 금요일부터 '오늘 + 다음 주'를 보여 줌
 if _today.weekday() >= 4:
     SHOW_FROM, SHOW_TO = _today.isoformat(), (_mon + datetime.timedelta(days=13)).isoformat()
+# 12/6: 아직 안 올린 지난 글 탭을 남겨야 할 때만 VIEWER_FROM=YYYY-MM-DD 로 시작일을 앞당김(평소엔 쓰지 않음)
+if os.environ.get('VIEWER_FROM'): SHOW_FROM = os.environ['VIEWER_FROM']
 posts = []
 for path in sorted(glob.glob(os.path.join(BLOG, '20??-??-??-*.txt'))):
     name = os.path.basename(path)
