@@ -56,6 +56,7 @@ for path in sorted(glob.glob(os.path.join(BLOG, '20??-??-??-*.txt'))):
     title = rest.split('━ 본문 ━')[0].strip('━ \n')
     body = rest.split('━ 본문 ━')[1].split('━ 태그')[0].strip('━ \n')
     tags = rest.split('━ 태그')[1].split('\n', 1)[1].strip() if '━ 태그' in rest else ''
+    tags = '\n'.join(l for l in tags.splitlines() if l.startswith('#'))  # 태그 뒤에 적은 '수정:' 메모가 태그 복사에 섞이지 않게
     notes = [l[1:].strip() for l in head.splitlines() if l.startswith('■')]
     rep = re.search(r'대표 이미지:\s*(\S+\.png)', head)
     card = [rep.group(1)] if rep and os.path.exists(os.path.join(BLOG, rep.group(1))) else \
