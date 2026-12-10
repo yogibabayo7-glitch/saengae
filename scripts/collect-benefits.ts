@@ -366,9 +366,13 @@ export async function getBokjiro(key: string): Promise<Record<string, string>[]>
   return all;
 }
 const LIFE: [RegExp, StageKey][] = [[/임신|출산/, 'pregnancy'], [/영유아/, 'kids'], [/아동|청소년/, 'school'], [/청년/, 'youth'], [/중장년/, 'midlife'], [/노년|노인/, 'senior']];
+// 복지로는 '인터넷, 방문'·'방문, 인터넷'처럼 같은 목록을 날마다 다른 순서로 줘요 → 정렬해서 '바뀜'에 안 잡히게
+const sortList = (v?: string) => (v ?? '').split(',').map((x) => x.trim()).filter(Boolean).sort().join(', ');
 export function fromBokjiro(rows: Record<string, string>[]): Benefit[] {
   const out: Benefit[] = [];
-  for (const r of rows) {
+  for (const r0 of rows) {
+    const r = { ...r0 };
+    for (const f of ['lifeNmArray', 'trgterIndvdlNmArray', 'intrsThemaNmArray', 'aplyMtdNm', 'srvPvsnNm']) if (r[f]) r[f] = sortList(r[f]);
     const name = r.servNm ?? '';
     if (!r.servId || !name || BAN.test(name)) continue;
     const life = r.lifeNmArray ?? '';
