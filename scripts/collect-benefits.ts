@@ -333,7 +333,8 @@ export function xmlItems(xml: string, tag: string): Record<string, string>[] {
 export async function getBokjiro(key: string): Promise<Record<string, string>[]> {
   const sk = key.includes('%') ? key : encodeURIComponent(key);
   const all: Record<string, string>[] = [];
-  for (let page = 1; page <= 40; page++) {
+  let total = 0;
+  for (let page = 1; page <= 100; page++) {
     const url = `${BOKJIRO}?serviceKey=${sk}&pageNo=${page}&numOfRows=500`;
     let res: Response | null = null;
     let text = '';
@@ -351,10 +352,17 @@ export async function getBokjiro(key: string): Promise<Record<string, string>[]>
     if (!res) throw new Error('복지로 응답 없음');
     if (!res.ok || /SERVICE_KEY|NOT_REGISTERED|Unauthorized|등록되지 않은/i.test(text.slice(0, 600))) throw new Error(`복지로 API 응답: HTTP ${res.status} ${text.slice(0, 200)}`);
     const items = xmlItems(text, 'servList');
-    if (page === 1) console.log(`  복지로 지자체: 총 ${text.match(/<totalCount>(\d+)</)?.[1] ?? '?'}건`);
+    if (page === 1) {
+      total = Number(text.match(/<totalCount>(\d+)</)?.[1] ?? 0);
+      console.log(`  복지로 지자체: 총 ${total || '?'}건 (1쪽 ${items.length}건)`);
+    }
     all.push(...items);
-    if (items.length < 500) break;
+    // 한 쪽에 500건보다 적게 줘도(서버가 줄여 줄 때) 총 건수까지 다음 쪽을 계속 받아요
+    if (!items.length || (total ? all.length >= total : items.length < 500)) break;
   }
+  console.log(`  복지로 지자체: ${all.length}건 받음`);
+  // 총 건수의 90%도 못 받았으면 일부만 받은 것 — 오류로 처리해서 지난 자료를 유지해요
+  if (total && all.length < total * 0.9) throw new Error(`복지로 일부만 받음 ${all.length}/${total}`);
   return all;
 }
 const LIFE: [RegExp, StageKey][] = [[/임신|출산/, 'pregnancy'], [/영유아/, 'kids'], [/아동|청소년/, 'school'], [/청년/, 'youth'], [/중장년/, 'midlife'], [/노년|노인/, 'senior']];
