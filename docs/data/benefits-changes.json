@@ -1,44 +1,50 @@
 {
- "updatedAt": "2026-12-14T08:39:45+09:00",
+ "updatedAt": "2026-12-15T08:39:43+09:00",
  "first": false,
  "added": [
   {
-   "id": "312000000121",
-   "name": "정신적장애인 시민옹호인 양성 지원",
-   "org": "서울특별시 서대문구",
-   "cats": [
-    "disability"
-   ],
+   "id": "BJWLF00006823",
+   "name": "청년, 한 번 해 봄 프로그램 지원 사업",
+   "org": "부산광역시 영도구",
+   "cats": [],
    "stages": [
-    "disability"
+    "youth"
    ],
-   "updated": "2026-12-14"
+   "updated": "20261215"
   },
   {
-   "id": "475100000005",
-   "name": "(장수군) 장애인 평생교육이용권 지원",
-   "org": "전북특별자치도 장수군",
-   "cats": [
-    "disability"
-   ],
+   "id": "BJWLF00006824",
+   "name": "2026년 영도구 청년 면접수당 지원사업",
+   "org": "부산광역시 영도구",
+   "cats": [],
    "stages": [
-    "disability"
+    "youth"
    ],
-   "updated": "2026-12-14"
-  },
+   "updated": "20261215"
+  }
+ ],
+ "changed": [
   {
-   "id": "641000000882",
-   "name": "장애인 자립주택 운영 지원",
-   "org": "경기도",
-   "cats": [
-    "disability"
-   ],
+   "id": "403000000142",
+   "name": "의왕시 초등학교 입학축하금 지원",
+   "org": "경기도 의왕시",
+   "cats": [],
    "stages": [
-    "disability"
+    "school"
    ],
    "updated": "2026-12-14"
   }
  ],
- "changed": [],
- "removed": []
+ "removed": [
+  {
+   "id": "559000000102",
+   "name": "대안교육기관 등 학생 교복 지원",
+   "org": "경기도 양주시",
+   "cats": [],
+   "stages": [
+    "school"
+   ],
+   "updated": "2026-10-28"
+  }
+ ]
 }
