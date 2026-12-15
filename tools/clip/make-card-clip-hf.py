@@ -77,7 +77,7 @@ for si, sc in enumerate(cfg['scenes']):
                  f'<img src="assets/card{si}.png"/></div>')
     if si > 0:
         js.append(f'tl.fromTo("#c{si}",{{opacity:0}},{{opacity:1,duration:{X},ease:"power1.inOut"}},{s:.3f});')
-        cards.append(f'<div id="n{si}" class="clip num" data-start="{s:.3f}" data-duration="{e - s:.3f}" data-track-index="3">{NUMS[si - 1]}</div>')
+        cards.append(f'<div id="n{si}" class="clip num" data-start="{s:.3f}" data-duration="{e - s:.3f}" data-track-index="3">{html.escape(sc.get("badge") or (NUMS[si - 1] if si - 1 < len(NUMS) else str(si)))}</div>')
         js.append(f'tl.fromTo("#n{si}",{{scale:.6,opacity:0}},{{scale:1,opacity:1,duration:.3,ease:"back.out(2.2)"}},{s + .1:.3f});')
 for k, (si, li, sub) in enumerate(lines):
     s, e = bounds[k], bounds[k + 1]
@@ -111,7 +111,7 @@ html,body{{width:1080px;height:1920px;overflow:hidden;background:{css(band)}}}
 .sub{{top:1440px;height:480px;display:flex;align-items:center;justify-content:center;font-size:70px}}
 .sub span{{display:inline-block}}
 .lastsub{{height:380px}}
-.num{{position:absolute;top:434px;left:50%;margin-left:-100px;width:200px;height:92px;border-radius:46px;background:{T};
+.num{{position:absolute;top:434px;left:0;right:0;margin:0 auto;width:fit-content;min-width:200px;padding:0 34px;height:92px;border-radius:46px;background:{T};
   border:4px solid #fff;color:#fff;font-size:52px;display:flex;align-items:center;justify-content:center}}
 .toss{{position:absolute;top:1790px;left:50%;margin-left:-330px;width:660px;height:84px;border-radius:42px;background:#fff;
   color:#333;font-size:40px;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px rgba(0,0,0,.18)}}
