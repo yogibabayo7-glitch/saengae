@@ -181,6 +181,7 @@ async function getPage(path: string, key: string, page: number, attempt = 1): Pr
     let j: Raw;
     try { j = JSON.parse(text); } catch { throw new Error(`JSON 아님: ${text.slice(0, 300)}`); }
     if (!Array.isArray(j.data)) throw new Error(`data 없음: ${text.slice(0, 300)}`);
+    if (!j.data.length) console.warn(`  ${path} ${page}쪽 빈 응답: ${text.slice(0, 300)}`);
     return { data: j.data as Raw[], totalCount: Number(j.totalCount ?? 0) };
   } catch (e) {
     const msg = (e as Error).message;
@@ -193,7 +194,13 @@ async function getPage(path: string, key: string, page: number, attempt = 1): Pr
 }
 
 async function getAll(path: string, key: string): Promise<Raw[]> {
-  const first = await getPage(path, key, 1);
+  let first = await getPage(path, key, 1);
+  // 정부24 서버가 잠깐 '0건'이라고 답할 때가 있어요(2026-12-20) → 쉬었다 다시 물어봐요. 끝까지 0건이면 아래 안전장치가 저장을 막아요
+  for (let a = 1; a <= 4 && !first.data.length; a++) {
+    console.warn(`  ${path}: 0건으로 답함 (총 ${first.totalCount}) — ${30 * a}초 뒤 다시 시도(${a})`);
+    await new Promise((r) => setTimeout(r, 30_000 * a));
+    first = await getPage(path, key, 1);
+  }
   const pages = Math.ceil(first.totalCount / PER_PAGE);
   const all = [...first.data];
   for (let p = 2; p <= pages; p++) all.push(...(await getPage(path, key, p)).data);
@@ -425,6 +432,7 @@ async function main() {
     if (!key) throw new Error('DATA_GO_KR_KEY(공공데이터포털 인증키)가 없어요 — GitHub 저장소 Secrets에 넣어 주세요');
     console.log('정부24 공공서비스 받는 중…');
     list = await getAll('serviceList', key);
+    if (!list.length) throw new Error('정부24 목록이 계속 0건 — 정부24 서버 문제로 보임, 저장 안 함(지난 자료 유지)');
     details = await getAll('serviceDetail', key);
     // 지원조건(나이·가구·직업 표시) — 생애 단계 나누기용
     for (const c of await getAll('supportConditions', key)) conds[str(c['서비스ID'])] = c;
