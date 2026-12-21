@@ -48,12 +48,11 @@ if os.environ.get('VIEWER_FROM'): SHOW_FROM = os.environ['VIEWER_FROM']
 # 12/21 사장님: "여기는 정책속보 말고 매일 주제별로 쓰는 원고를 보여줘야지" → 이 원고 화면은 정규 글(주제별)만.
 #   정책 속보는 넣지 않음(VIEWER_NEWS=1 일 때만 넣음).
 SHOW_NEWS = bool(os.environ.get('VIEWER_NEWS'))
-# 12/21 사장님: "저번주글부터 보여줘" → 보이는 기간에 정규 글이 하나도 없으면, 가장 최근 정규 글이 있는 주(월~금)부터 보여 줌
-_reg = sorted((re.search(r'■ 발행일 변경:\s*(\d{4}-\d{2}-\d{2})', open(f, encoding='utf-8').read(400)) or [None, os.path.basename(f)[:10]])[1] for f in glob.glob(os.path.join(BLOG, '20??-??-??-*.txt')) if '-속보-' not in os.path.basename(f))
-if not SHOW_NEWS and not any(SHOW_FROM <= d <= SHOW_TO for d in _reg):
-    _last = max(d for d in _reg if d <= SHOW_TO)
-    _ld = datetime.date.fromisoformat(_last)
-    SHOW_FROM = (_ld - datetime.timedelta(days=_ld.weekday())).isoformat()
+# ⭐ 12/21 사장님: "이전글 다보여줘야지 예약글 때문에 이전글이 하나도 안 보이잖아 / 예약글 때문에 이전글 숨기지 말라고"
+#   → 정규 글은 시작일 없이 지난 글을 모두 보여 줌(아래 '이전 글' 묶음). 이번 주(예약) 글은 위 '이번 주 올릴 글' 묶음.
+#   예약글(■ 발행일 변경)이 생겨도 이전 글을 절대 숨기지 않는다. VIEWER_FROM 을 주면 그때만 시작일을 제한.
+WEEK_FROM = SHOW_FROM
+if not os.environ.get('VIEWER_FROM'): SHOW_FROM = '0000-00-00'
 if os.environ.get('VIEWER_TO'): SHOW_TO = os.environ['VIEWER_TO']
 posts = []
 for path in sorted(glob.glob(os.path.join(BLOG, '20??-??-??-*.txt'))):
@@ -162,14 +161,18 @@ for path in sorted(glob.glob(os.path.join(BLOG, '20??-??-??-*.txt'))):
     if any(q['key'] == key for q in posts): key += '-' + str(sum(q['key'].startswith(key) for q in posts) + 1)
     posts.append(dict(key=key, label=f'{d.month}/{d.day}({DAYS[d.weekday()]})' + (' 마감' if notes and '마감' in notes[0] else ''), title=title,
                       notes=notes, body='\n'.join(parts), plain='\n'.join(plain).strip(),
-                      tags=tags, color=COLOR.get(theme, '#0f8a6c'), news=is_news, paste='\n'.join(paste), gallery=gallery))
+                      tags=tags, color=COLOR.get(theme, '#0f8a6c'), news=is_news, paste='\n'.join(paste), gallery=gallery, date=date))
 
 def _tab(p):
     t = p['title'].replace('[정책 속보]', '').strip() if p['news'] else p['title']
     return f'<a class="tab" href="#{p["key"]}" style="--c:{p["color"]}">{p["label"]}<small>{html.escape(t[:14])}…</small></a>'
-reg = [p for p in posts if not p['news']]
+reg_all = sorted([p for p in posts if not p['news']], key=lambda p: p['date'])
+reg_now = [p for p in reg_all if p['date'] >= WEEK_FROM]          # 이번 주(예약) 글: 날짜 순
+reg_old = [p for p in reg_all if p['date'] < WEEK_FROM][::-1]     # 이전 글: 최신 글이 앞
+reg = reg_now + reg_old
 nws = [p for p in posts if p['news']][::-1]  # 속보는 최신 글이 맨 앞
-tabs = (f'<div class="grp">📝 이번 주 정규 글</div><nav class="tabs">{"".join(_tab(p) for p in reg)}</nav>' if reg else '') + \
+tabs = (f'<div class="grp">📝 이번 주 올릴 글</div><nav class="tabs">{"".join(_tab(p) for p in reg_now)}</nav>' if reg_now else '') + \
+       (f'<div class="grp" style="color:#555">📚 이전 글 (모두, 최신 글부터)</div><nav class="tabs">{"".join(_tab(p) for p in reg_old)}</nav>' if reg_old else '') + \
        (f'<div class="grp" style="color:#de5353">🚨 정책 속보 (따로 모음)</div><nav class="tabs">{"".join(_tab(p) for p in nws)}</nav>' if nws else '')
 BOX = 'border:2px dashed #de5353;border-radius:10px;padding:16px 18px;background:#fff'
 MARK = 'color:#de5353;font-size:13px;font-weight:700;margin:16px 0 6px'
