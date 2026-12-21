@@ -48,6 +48,11 @@ if os.environ.get('VIEWER_FROM'): SHOW_FROM = os.environ['VIEWER_FROM']
 # 12/21 사장님: "여기는 정책속보 말고 매일 주제별로 쓰는 원고를 보여줘야지" → 이 원고 화면은 정규 글(주제별)만.
 #   정책 속보는 넣지 않음(VIEWER_NEWS=1 일 때만 넣음).
 SHOW_NEWS = bool(os.environ.get('VIEWER_NEWS'))
+# ⭐ 12/21 10시 사장님: "여기는 정책속보글만", "예약글과 상관없이 계속 정책속보글만", "글작성 로봇 게시판과 다른 곳, 통합하지 말 것"
+#   → 이 원고 페이지는 정책 속보 글만(지난 속보 전부, 최신 글부터). 위 12/21 09:38·이전 글 메모보다 이것이 우선.
+#   정규 글을 보려면 VIEWER_REGULAR=1 (사장님이 따로 말씀하실 때만).
+SHOW_REG = bool(os.environ.get('VIEWER_REGULAR'))
+if not SHOW_REG: SHOW_NEWS = True
 # ⭐ 12/21 사장님: "이전글 다보여줘야지 예약글 때문에 이전글이 하나도 안 보이잖아 / 예약글 때문에 이전글 숨기지 말라고"
 #   → 정규 글은 시작일 없이 지난 글을 모두 보여 줌(아래 '이전 글' 묶음). 이번 주(예약) 글은 위 '이번 주 올릴 글' 묶음.
 #   예약글(■ 발행일 변경)이 생겨도 이전 글을 절대 숨기지 않는다. VIEWER_FROM 을 주면 그때만 시작일을 제한.
@@ -63,6 +68,7 @@ for path in sorted(glob.glob(os.path.join(BLOG, '20??-??-??-*.txt'))):
     if _m: date = _m.group(1)
     if not (SHOW_FROM <= date <= SHOW_TO): continue
     if '-속보-' in name and not SHOW_NEWS: continue
+    if '-속보-' not in name and not SHOW_REG: continue
     raw = open(path, encoding='utf-8').read()
     if '━ 제목 ━' not in raw or '━ 본문 ━' not in raw: continue
     head, rest = raw.split('━ 제목 ━', 1)
@@ -173,7 +179,7 @@ reg = reg_now + reg_old
 nws = [p for p in posts if p['news']][::-1]  # 속보는 최신 글이 맨 앞
 tabs = (f'<div class="grp">📝 이번 주 올릴 글</div><nav class="tabs">{"".join(_tab(p) for p in reg_now)}</nav>' if reg_now else '') + \
        (f'<div class="grp" style="color:#555">📚 이전 글 (모두, 최신 글부터)</div><nav class="tabs">{"".join(_tab(p) for p in reg_old)}</nav>' if reg_old else '') + \
-       (f'<div class="grp" style="color:#de5353">🚨 정책 속보 (따로 모음)</div><nav class="tabs">{"".join(_tab(p) for p in nws)}</nav>' if nws else '')
+       (f'<div class="grp" style="color:#de5353">🚨 정책 속보 (지난 글까지 모두, 최신 글부터)</div><nav class="tabs">{"".join(_tab(p) for p in nws)}</nav>' if nws else '')
 BOX = 'border:2px dashed #de5353;border-radius:10px;padding:16px 18px;background:#fff'
 MARK = 'color:#de5353;font-size:13px;font-weight:700;margin:16px 0 6px'
 sections, nsec = '', ''
