@@ -49,7 +49,7 @@ if os.environ.get('VIEWER_FROM'): SHOW_FROM = os.environ['VIEWER_FROM']
 #   정책 속보는 넣지 않음(VIEWER_NEWS=1 일 때만 넣음).
 SHOW_NEWS = bool(os.environ.get('VIEWER_NEWS'))
 # 12/21 사장님: "저번주글부터 보여줘" → 보이는 기간에 정규 글이 하나도 없으면, 가장 최근 정규 글이 있는 주(월~금)부터 보여 줌
-_reg = sorted(os.path.basename(f)[:10] for f in glob.glob(os.path.join(BLOG, '20??-??-??-*.txt')) if '-속보-' not in os.path.basename(f))
+_reg = sorted((re.search(r'■ 발행일 변경:\s*(\d{4}-\d{2}-\d{2})', open(f, encoding='utf-8').read(400)) or [None, os.path.basename(f)[:10]])[1] for f in glob.glob(os.path.join(BLOG, '20??-??-??-*.txt')) if '-속보-' not in os.path.basename(f))
 if not SHOW_NEWS and not any(SHOW_FROM <= d <= SHOW_TO for d in _reg):
     _last = max(d for d in _reg if d <= SHOW_TO)
     _ld = datetime.date.fromisoformat(_last)
@@ -59,6 +59,9 @@ posts = []
 for path in sorted(glob.glob(os.path.join(BLOG, '20??-??-??-*.txt'))):
     name = os.path.basename(path)
     date = name[:10]
+    # 12/21: 원고 머리에 '■ 발행일 변경: YYYY-MM-DD' 가 있으면 그 날짜로 보여 줌(지난 원고를 이번 주에 올릴 때)
+    _m = re.search(r'■ 발행일 변경:\s*(\d{4}-\d{2}-\d{2})', open(path, encoding='utf-8').read(400))
+    if _m: date = _m.group(1)
     if not (SHOW_FROM <= date <= SHOW_TO): continue
     if '-속보-' in name and not SHOW_NEWS: continue
     raw = open(path, encoding='utf-8').read()
