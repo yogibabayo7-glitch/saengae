@@ -45,11 +45,22 @@ if _today.weekday() >= 4:
     SHOW_FROM, SHOW_TO = _today.isoformat(), (_mon + datetime.timedelta(days=13)).isoformat()
 # 12/6: 아직 안 올린 지난 글 탭을 남겨야 할 때만 VIEWER_FROM=YYYY-MM-DD 로 시작일을 앞당김(평소엔 쓰지 않음)
 if os.environ.get('VIEWER_FROM'): SHOW_FROM = os.environ['VIEWER_FROM']
+# 12/21 사장님: "여기는 정책속보 말고 매일 주제별로 쓰는 원고를 보여줘야지" → 이 원고 화면은 정규 글(주제별)만.
+#   정책 속보는 넣지 않음(VIEWER_NEWS=1 일 때만 넣음).
+SHOW_NEWS = bool(os.environ.get('VIEWER_NEWS'))
+# 12/21 사장님: "저번주글부터 보여줘" → 보이는 기간에 정규 글이 하나도 없으면, 가장 최근 정규 글이 있는 주(월~금)부터 보여 줌
+_reg = sorted(os.path.basename(f)[:10] for f in glob.glob(os.path.join(BLOG, '20??-??-??-*.txt')) if '-속보-' not in os.path.basename(f))
+if not SHOW_NEWS and not any(SHOW_FROM <= d <= SHOW_TO for d in _reg):
+    _last = max(d for d in _reg if d <= SHOW_TO)
+    _ld = datetime.date.fromisoformat(_last)
+    SHOW_FROM = (_ld - datetime.timedelta(days=_ld.weekday())).isoformat()
+if os.environ.get('VIEWER_TO'): SHOW_TO = os.environ['VIEWER_TO']
 posts = []
 for path in sorted(glob.glob(os.path.join(BLOG, '20??-??-??-*.txt'))):
     name = os.path.basename(path)
     date = name[:10]
     if not (SHOW_FROM <= date <= SHOW_TO): continue
+    if '-속보-' in name and not SHOW_NEWS: continue
     raw = open(path, encoding='utf-8').read()
     if '━ 제목 ━' not in raw or '━ 본문 ━' not in raw: continue
     head, rest = raw.split('━ 제목 ━', 1)
