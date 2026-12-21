@@ -4,7 +4,7 @@ import re, html, shutil, json, glob, os, datetime
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 BLOG = os.path.join(ROOT, 'blog')
-OUT = os.path.join(ROOT, 'viewer')
+OUT = os.path.join(ROOT, os.environ.get('VIEWER_OUT', 'viewer'))  # 12/21: 정규 글 페이지는 VIEWER_OUT=viewer-regular (속보 페이지와 분리)
 DAYS = '월화수목금토일'
 COLOR = {'money': '#d9480f', 'digital': '#1c5fd4', 'job': '#4a8c12', 'guide': '#0f8a6c', 'news': '#de5353', 'purple': '#6741d9', 'pink': '#c2255c', 'cyan': '#0c8599'}
 
