@@ -281,5 +281,12 @@ const t=document.getElementById('t');t.textContent=ok?'✅ 복사됨 → 네이�
 b.textContent=ok?'✅ 복사됨':'👉 Ctrl+C';setTimeout(()=>{{b.textContent=b.dataset.t==='tbox'?'📋 제목 복사':b.dataset.t==='paste'?'📋 본문 색 그대로 복사':'📋 태그 복사'}},2500);}},true);
 </script>
 <style>.cprow{{display:flex;justify-content:space-between;align-items:center;margin:16px 0 6px}}.cprow span{{margin:0!important}}button.cp{{background:var(--c);color:#fff;border:0;border-radius:10px;padding:9px 16px;font-size:15px;font-weight:900;cursor:pointer}}</style></body></html>'''
+# ⭐ 12/21 18시 사장님: "사진안보이잖아" — 원고 페이지에서 한글 파일 이름 사진이 안 뜸 → 올리는 사진은 영문·숫자 이름으로 바꿔 씀
+import hashlib
+_img = os.path.join(OUT, 'img')
+for _f in sorted(os.listdir(_img)) if os.path.isdir(_img) else []:
+    _a = 'p' + hashlib.sha1(_f.encode('utf-8')).hexdigest()[:12] + os.path.splitext(_f)[1].lower()
+    os.rename(os.path.join(_img, _f), os.path.join(_img, _a))
+    page = page.replace('img/' + html.escape(_f) + '"', 'img/' + _a + '"')
 open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(page)
 print('ok', len(posts), 'posts →', OUT)
