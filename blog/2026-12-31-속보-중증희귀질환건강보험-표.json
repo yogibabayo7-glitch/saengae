@@ -1,0 +1,372 @@
+{
+ "theme": "news",
+ "tables": [
+  {
+   "title": "건강보험 확대 치료제 3가지",
+   "head": [
+    "치료제",
+    "대상",
+    "달라지는 점"
+   ],
+   "firstWidth": "26%",
+   "rows": [
+    [
+     "프루자클라<br>캡슐",
+     "*3차 이상*<br>전이성 대장암<br>(직장·결장암)",
+     "신약,<br>건강보험 *신규 적용*<br>(약 2천 명)"
+    ],
+    [
+     "텍베일리주",
+     "*5차 이상*<br>재발 또는 불응성<br>다발골수종",
+     "신약,<br>건강보험 *신규 적용*"
+    ],
+    [
+     "오페브<br>연질캡슐",
+     "*특발성 폐섬유증*",
+     "적용 대상 *확대*<br>(약 2천 명)"
+    ]
+   ],
+   "note": "· 오페브: 기존에는 만성 섬유성 간질성 폐질환 등에만 적용<br>· 출처: 보건복지부 보도자료(2026.12.31, 치료제 건강보험)",
+   "file": "2026-12-31-속보-중증희귀질환건강보험-표1.png"
+  },
+  {
+   "title": "희귀질환 산정특례 확대",
+   "head": [
+    "구분",
+    "내용"
+   ],
+   "firstWidth": "32%",
+   "rows": [
+    [
+     "대상 질환 수",
+     "1,389개 → *1,465개*"
+    ],
+    [
+     "새로 지정한<br>77개",
+     "희귀질환 4개,<br>극희귀질환 70개,<br>기타염색체이상질환 3개"
+    ],
+    [
+     "산정특례<br>적용 전",
+     "입원 20%,<br>외래 30~60%"
+    ],
+    [
+     "새 지정 질환<br>적용 후",
+     "본인부담률 *7%*<br>(인과관계가 명확한 합병증 포함)"
+    ],
+    [
+     "의료비 부담",
+     "연간 약 21.2억 원<br>줄어들 전망"
+    ]
+   ],
+   "note": "· 이미 지정된 극희귀질환 ‘PPP2R5D 관련 장애’에<br>  새 질환 2개를 통합 지정<br>· 출처: 보건복지부 보도자료(2026.12.31, 산정특례)",
+   "file": "2026-12-31-속보-중증희귀질환건강보험-표2.png"
+  },
+  {
+   "title": "희귀질환 4개·염색체이상 3개",
+   "head": [
+    "구분",
+    "질환명"
+   ],
+   "firstWidth": "32%",
+   "rows": [
+    [
+     "희귀질환<br>(G23.2)",
+     "다발-계통 위축"
+    ],
+    [
+     "희귀질환<br>(Q04.4)",
+     "중격-시신경형성이상"
+    ],
+    [
+     "희귀질환<br>(Q24.8)",
+     "심장이소증"
+    ],
+    [
+     "희귀질환<br>(Q78.5)",
+     "골간단형성이상"
+    ],
+    [
+     "기타염색체<br>이상질환",
+     "3번 염색체 단완의 중복 증후군"
+    ],
+    [
+     "기타염색체<br>이상질환",
+     "13번 염색체 장완의 중복 증후군"
+    ],
+    [
+     "기타염색체<br>이상질환",
+     "20번 염색체 장완의 중복 증후군"
+    ]
+   ],
+   "note": "· 괄호 안은 상병코드<br>· 출처: 보건복지부 보도자료(2026.12.31, 산정특례) 붙임2",
+   "file": "2026-12-31-속보-중증희귀질환건강보험-표3.png"
+  },
+  {
+   "title": "극희귀질환 70개 ① 1~36번",
+   "head": [
+    "질환명",
+    "질환명"
+   ],
+   "firstWidth": "50%",
+   "rows": [
+    [
+     "<span style=\"font-size:33px\">1. AMPD2 관련 질환</span>",
+     "<span style=\"font-size:33px\">2. Arts 증후군</span>"
+    ],
+    [
+     "<span style=\"font-size:33px\">3. Au-Kline 증후군</span>",
+     "<span style=\"font-size:33px\">4. Bachmann-Bupp 증후군</span>"
+    ],
+    [
+     "<span style=\"font-size:33px\">5. Basilicata-Akhtar 증후군</span>",
+     "<span style=\"font-size:33px\">6. BPTF 관련 질환</span>"
+    ],
+    [
+     "<span style=\"font-size:33px\">7. CACNA1D 관련 질환</span>",
+     "<span style=\"font-size:33px\">8. CHD2 관련 질환</span>"
+    ],
+    [
+     "<span style=\"font-size:33px\">9. CIC 관련 질환</span>",
+     "<span style=\"font-size:33px\">10. Cohen-Gibson 증후군</span>"
+    ],
+    [
+     "<span style=\"font-size:33px\">11. COPA 관련 질환</span>",
+     "<span style=\"font-size:33px\">12. CTCF 관련 질환</span>"
+    ],
+    [
+     "<span style=\"font-size:33px\">13. Culler-Jones 증후군</span>",
+     "<span style=\"font-size:33px\">14. DHX30 관련 질환</span>"
+    ],
+    [
+     "<span style=\"font-size:33px\">15. Dias-Logan 증후군</span>",
+     "<span style=\"font-size:33px\">16. DLG4 관련 질환</span>"
+    ],
+    [
+     "<span style=\"font-size:33px\">17. DYNC1H1 관련 질환</span>",
+     "<span style=\"font-size:33px\">18. GABRG2 관련 질환</span>"
+    ],
+    [
+     "<span style=\"font-size:33px\">19. GLUL 관련 질환</span>",
+     "<span style=\"font-size:33px\">20. GRIA3 관련 질환</span>"
+    ],
+    [
+     "<span style=\"font-size:33px\">21. Harel-Yoon 증후군</span>",
+     "<span style=\"font-size:33px\">22. Houge-Janssens 증후군</span>"
+    ],
+    [
+     "<span style=\"font-size:33px\">23. IKAROS 결핍증</span>",
+     "<span style=\"font-size:33px\">24. IQSEC2 관련 질환</span>"
+    ],
+    [
+     "<span style=\"font-size:33px\">25. Kagami-Ogata 증후군</span>",
+     "<span style=\"font-size:33px\">26. KDM5C 관련 질환</span>"
+    ],
+    [
+     "<span style=\"font-size:33px\">27. KINSSHIP 증후군</span>",
+     "<span style=\"font-size:33px\">28. Kosaki 과성장 증후군</span>"
+    ],
+    [
+     "<span style=\"font-size:33px\">29. Lafora 병</span>",
+     "<span style=\"font-size:33px\">30. Lessel-Kreienkamp 증후군</span>"
+    ],
+    [
+     "<span style=\"font-size:33px\">31. MAPK8IP3 관련 장애</span>",
+     "<span style=\"font-size:33px\">32. Marbach-Schaaf 신경발달 증후군</span>"
+    ],
+    [
+     "<span style=\"font-size:33px\">33. MIRAGE 증후군</span>",
+     "<span style=\"font-size:33px\">34. NAA15 관련 질환</span>"
+    ],
+    [
+     "<span style=\"font-size:33px\">35. Nance-Horan 증후군</span>",
+     "<span style=\"font-size:33px\">36. Nasu-Hakola 질환</span>"
+    ]
+   ],
+   "note": "· 출처: 보건복지부 보도자료(2026.12.31, 산정특례) 붙임2",
+   "file": "2026-12-31-속보-중증희귀질환건강보험-표4.png"
+  },
+  {
+   "title": "극희귀질환 70개 ② 37~70번",
+   "head": [
+    "질환명",
+    "질환명"
+   ],
+   "firstWidth": "50%",
+   "rows": [
+    [
+     "<span style=\"font-size:33px\">37. NFIA 관련 질환</span>",
+     "<span style=\"font-size:33px\">38. NR2F2 관련 질환</span>"
+    ],
+    [
+     "<span style=\"font-size:33px\">39. OGT 관련 질환</span>",
+     "<span style=\"font-size:33px\">40. OTOF 관련 청각신경병증</span>"
+    ],
+    [
+     "<span style=\"font-size:33px\">41. OTUD5 관련 질환</span>",
+     "<span style=\"font-size:33px\">42. PI4KA 관련 질환</span>"
+    ],
+    [
+     "<span style=\"font-size:33px\">43. PIGW 관련 질환</span>",
+     "<span style=\"font-size:33px\">44. RAB11B 관련 질환</span>"
+    ],
+    [
+     "<span style=\"font-size:33px\">45. Radio-Tartaglia 증후군</span>",
+     "<span style=\"font-size:33px\">46. ReNU 증후군</span>"
+    ],
+    [
+     "<span style=\"font-size:33px\">47. SCN2A 관련 질환</span>",
+     "<span style=\"font-size:33px\">48. Shashi-Pena 증후군</span>"
+    ],
+    [
+     "<span style=\"font-size:33px\">49. SMPD4 관련 질환</span>",
+     "<span style=\"font-size:33px\">50. SNRPB 관련 질환</span>"
+    ],
+    [
+     "<span style=\"font-size:33px\">51. SRRM2 관련 질환</span>",
+     "<span style=\"font-size:33px\">52. STAG2 관련 질환</span>"
+    ],
+    [
+     "<span style=\"font-size:33px\">53. Stromme 증후군</span>",
+     "<span style=\"font-size:33px\">54. SYP 관련 질환</span>"
+    ],
+    [
+     "<span style=\"font-size:33px\">55. TMEM147 관련 질환</span>",
+     "<span style=\"font-size:33px\">56. Usmani-Riazuddin 증후군</span>"
+    ],
+    [
+     "<span style=\"font-size:33px\">57. USP9X 관련 질환</span>",
+     "<span style=\"font-size:33px\">58. WASF1 관련 질환<br>[Ito-Raymond 증후군]</span>"
+    ],
+    [
+     "<span style=\"font-size:33px\">59. WDFY3 관련 질환</span>",
+     "<span style=\"font-size:33px\">60. Witteveen-Kolk 증후군</span>"
+    ],
+    [
+     "<span style=\"font-size:33px\">61. ZFX 관련 질환</span>",
+     "<span style=\"font-size:33px\">62. Zimmermann-Laband 증후군</span>"
+    ],
+    [
+     "<span style=\"font-size:33px\">63. ZMIZ1 관련 질환</span>",
+     "<span style=\"font-size:33px\">64. ZMYM3 관련 질환</span>"
+    ],
+    [
+     "<span style=\"font-size:33px\">65. ZMYND11 관련 질환</span>",
+     "<span style=\"font-size:33px\">66. ZNF292 관련 질환</span>"
+    ],
+    [
+     "<span style=\"font-size:33px\">67. 만성 혈전색전성 폐고혈압</span>",
+     "<span style=\"font-size:33px\">68. 미추 퇴행 증후군</span>"
+    ],
+    [
+     "<span style=\"font-size:33px\">69. 어셔 증후군</span>",
+     "<span style=\"font-size:33px\">70. 옵시스모디스플라지아</span>"
+    ]
+   ],
+   "note": "· 출처: 보건복지부 보도자료(2026.12.31, 산정특례) 붙임2",
+   "file": "2026-12-31-속보-중증희귀질환건강보험-표5.png"
+  },
+  {
+   "title": "진단요양기관 47곳",
+   "head": [
+    "권역",
+    "병원"
+   ],
+   "firstWidth": "20%",
+   "rows": [
+    [
+     "수도권<br>(23곳)",
+     "서울성모, 고려대 구로, 삼성서울,<br>서울대, 세브란스, 한양대, 순천향대 부천,<br>서울아산, 아주대, 고려대 안암, 인천성모,<br>가천대 길, 한림대 성심, 인하대,<br>분당서울대, 강남세브란스, 고려대 안산,<br>강북삼성, 경희대, 건국대, 이화여대 목동,<br>성빈센트, 중앙대"
+    ],
+    [
+     "동남권<br>(8곳)",
+     "양산부산대, 부산백, 부산대, 동아대,<br>삼성창원, 울산대, 고신대복음, 경상국립대"
+    ],
+    [
+     "대경권<br>(5곳)",
+     "경북대, 대구가톨릭대, 칠곡경북대,<br>계명대 동산, 영남대"
+    ],
+    [
+     "충청권<br>(4곳)",
+     "충남대, 충북대, 단국대, 건양대"
+    ],
+    [
+     "호남권<br>(3곳)",
+     "화순전남대,<br>*전남대·조선대(1월 1일 추가)*"
+    ],
+    [
+     "강원<br>(2곳)",
+     "원주세브란스기독,<br>*강릉아산(1월 1일 추가)*"
+    ],
+    [
+     "전북<br>(2곳)",
+     "전북대, 원광대"
+    ]
+   ],
+   "note": "· 병원 이름은 줄여 적음(2027.1.1. 기준)<br>· 출처: 보건복지부 보도자료(2026.12.31, 산정특례) 붙임4",
+   "file": "2026-12-31-속보-중증희귀질환건강보험-표6.png"
+  },
+  {
+   "title": "산정특례 질환별 본인부담률",
+   "head": [
+    "구분",
+    "본인부담률",
+    "특례기간"
+   ],
+   "firstWidth": "28%",
+   "rows": [
+    [
+     "암",
+     "5%",
+     "5년"
+    ],
+    [
+     "뇌혈관질환",
+     "5%(입원)",
+     "최대 30일"
+    ],
+    [
+     "심장질환",
+     "5%",
+     "최대 30일<br>(복잡선천성 심기형·<br>심장이식 60일)"
+    ],
+    [
+     "희귀질환",
+     "*7%*",
+     "5년<br>(상세불명은 1년)"
+    ],
+    [
+     "중증난치질환",
+     "7%",
+     "5년"
+    ],
+    [
+     "결핵",
+     "0%",
+     "결핵 치료기간"
+    ],
+    [
+     "중증화상",
+     "5%",
+     "1년"
+    ],
+    [
+     "중증외상",
+     "5%(입원)",
+     "최대 30일"
+    ],
+    [
+     "중증치매",
+     "7%",
+     "5년<br>(V810은 매 1년간 60일)"
+    ],
+    [
+     "잠복결핵감염",
+     "0%",
+     "1년"
+    ]
+   ],
+   "note": "· 암·희귀·중증난치질환은 재등록 가능<br>· 중증화상은 1회 재등록, 잠복결핵감염은 6개월 1회 연장 가능<br>· 뇌혈관·심장질환·중증외상은 등록 없이 병·의원에서 바로 적용<br>· 출처: 보건복지부 보도자료(2026.12.31, 산정특례) 붙임1",
+   "file": "2026-12-31-속보-중증희귀질환건강보험-표7.png"
+  }
+ ]
+}
