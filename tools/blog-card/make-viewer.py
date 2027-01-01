@@ -165,7 +165,7 @@ for path in sorted(glob.glob(os.path.join(BLOG, '20??-??-??-*.txt'))):
     d = datetime.date.fromisoformat(date)
     key = ['mon','tue','wed','thu','fri','sat','sun'][d.weekday()] + d.strftime('%m%d')
     if any(q['key'] == key for q in posts): key += '-' + str(sum(q['key'].startswith(key) for q in posts) + 1)
-    posts.append(dict(key=key, label=f'{d.month}/{d.day}({DAYS[d.weekday()]})' + (' 마감' if notes and '마감' in notes[0] else ''), title=title,
+    posts.append(dict(key=key, label='날짜 미정' if notes and '발행: 날짜 미정' in notes[0] else f'{d.month}/{d.day}({DAYS[d.weekday()]})' + (' 마감' if notes and '마감' in notes[0] else ''), title=title,
                       notes=notes, body='\n'.join(parts), plain='\n'.join(plain).strip(),
                       tags=tags, color=COLOR.get(theme, '#0f8a6c'), news=is_news, paste='\n'.join(paste), gallery=gallery, date=date))
 
