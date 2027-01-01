@@ -1,5 +1,5 @@
 {
- "updatedAt": "2027-01-01T13:50:00+09:00",
+ "updatedAt": "2027-01-01T18:10:00+09:00",
  "items": [
   {
    "title": "혼인지원금 부부당 100만 원 — 2027년 1월 1일 이후 첫 혼인신고부터",
@@ -34,6 +34,22 @@
     {
      "label": "산업통상부 보도참고자료",
      "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172610/view?mno=&pageIndex=1"
+    }
+   ]
+  },
+  {
+   "title": "소상공인 정책자금, 1월 4일부터 접수 — 고금리 대출은 연 4.5%로 전환",
+   "text": "2027년 소상공인 정책자금 4조 5,500억 원을 공급해요. 대리대출(대환대출 등)은 1월 4일, 직접대출(신용취약·재도전자금 등)은 1월 11일, 성장촉진자금은 1월 26일부터 접수해요. 소상공인정책자금 누리집(ols.semas.or.kr)이나 소상공인시장진흥공단 지역센터에서 신청해요. 문의: 소상공인통합콜센터 1533-0100",
+   "date": "2027-01-01",
+   "until": "2027-01-15",
+   "links": [
+    {
+     "label": "정책자금 공고 보기",
+     "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128599"
+    },
+    {
+     "label": "중소벤처기업부 보도자료",
+     "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156795876"
     }
    ]
   },
@@ -102,6 +118,18 @@
     {
      "label": "보건복지부 보도자료",
      "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156796006"
+    }
+   ]
+  },
+  {
+   "title": "2027년 국민내일배움카드: 비수도권 훈련수당 인상·자부담 면제, AI 훈련 확대",
+   "text": "비수도권 K-디지털 트레이닝 훈련생의 특별훈련수당을 올리고(인구감소지역 AI 캠퍼스 월 60만 → 80만 원) 비수도권 훈련비 자부담을 면제할 계획이에요. 훈련비는 5년간 300만~500만 원을 지원하고, 고용24나 가까운 고용센터에서 신청해요. 문의: 고용노동부 인적자원개발과 044-202-7318",
+   "date": "2027-01-01",
+   "until": "2027-01-15",
+   "links": [
+    {
+     "label": "고용노동부 보도자료",
+     "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156795582"
     }
    ]
   },
